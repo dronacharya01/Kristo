@@ -45,47 +45,48 @@ async function fetchAllBookings() {
     }
 }
 
-// example usage (ensure this matches existing code where used)
-(async () => {
-    try {
-        const bookings = await fetchAllBookings();
+// ------------------- RENDER BOOKINGS TABLE ------------------- //
+function renderBookingsTable(bookings) {
+    if (!bookingsTableBody) return;
 
-        // Clear loading row
-        if (bookingsTableBody) bookingsTableBody.innerHTML = '';
+    // Clear loading row
+    bookingsTableBody.innerHTML = '';
 
-        if (bookings.length === 0) {
-            bookingsTableBody.innerHTML = `<tr><td colspan="8" class="text-center py-12">No bookings found</td></tr>`;
-        } else {
-            bookings.forEach(b => {
-                const row = document.createElement('tr');
-                row.innerHTML = `
-                    <td>${b.employeeName || '—'}</td>
-                    <td>${b.department}</td>
-                    <td>${b.room || '—'}</td>
-                    <td>${b.dateTime}</td>
-                    <td>${b.purpose}</td>
-                    <td>${b.submittedAt ? new Date(b.submittedAt).toLocaleString('en-IN') : '—'}</td>
-                    <td>${b.status}</td>
-                    <td>
-                      <button class="btn btn-sm btn-success" onclick="approveBooking(${b.id})">Approve</button>
-                      <button class="btn btn-sm btn-danger" onclick="rejectBooking(${b.id})">Reject</button>
-                    </td>
-                `;
-                bookingsTableBody.appendChild(row);
-            });
-        }
-
-        return {
-            total: bookings.length,
-            approved: bookings.filter(b => b.status === 'APPROVED').length,
-            pending: bookings.filter(b => b.status === 'PENDING').length
-        };
-    } catch (err) {
-        console.error(err);
-        bookingsTableBody.innerHTML = `<tr><td colspan="8" class="text-center py-12 text-red-500">${err.message}</td></tr>`;
-        return { total: 0, approved: 0, pending: 0 };
+    if (bookings.length === 0) {
+        bookingsTableBody.innerHTML = `<tr><td colspan="8" class="text-center py-12">No bookings found</td></tr>`;
+    } else {
+        bookings.forEach(b => {
+            const row = document.createElement('tr');
+            // Add status-specific styling
+            const statusClass = b.status === 'APPROVED' ? 'success' 
+                              : b.status === 'REJECTED' ? 'error'
+                              : 'warning';
+            
+            row.innerHTML = `
+                <td>${b.employeeName || '—'}</td>
+                <td>${b.department}</td>
+                <td>${b.room || '—'}</td>
+                <td>${b.dateTime}</td>
+                <td>${b.purpose}</td>
+                <td>${b.submittedAt ? new Date(b.submittedAt).toLocaleString('en-IN') : '—'}</td>
+                <td>
+                    <span class="badge badge-${statusClass}">${b.status}</span>
+                </td>
+                <td>
+                    <div class="flex gap-2">
+                        ${b.status === 'PENDING' ? `
+                            <button class="btn btn-sm btn-success" onclick="approveBooking(${b.id})">Approve</button>
+                            <button class="btn btn-sm btn-danger" onclick="rejectBooking(${b.id})">Reject</button>
+                        ` : `
+                            <span class="text-xs text-text-secondary">—</span>
+                        `}
+                    </div>
+                </td>
+            `;
+            bookingsTableBody.appendChild(row);
+        });
     }
-})();
+}
 
 // ------------------- DISPLAY STATS ------------------- //
 function displayBookingStats(stats) {
@@ -99,9 +100,11 @@ function displayBookingStats(stats) {
 
 // ------------------- LOGOUT ------------------- //
 if (logoutBtn) {
-    logoutBtn.addEventListener('click', () => {
+    logoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
         localStorage.clear();
-        window.location.href = '../../login_and_registration.html';
+        sessionStorage.clear();
+        window.location.href = '../pages/login_and_registration.html';
     });
 }
 
@@ -135,12 +138,26 @@ async function setBookingStatus(id, status) {
             throw new Error(msg);
         }
 
-        // refresh list after update
-        const stats = await fetchAllBookings();
-        displayBookingStats(stats);
+        // Show success message
+        alert(`Booking ${status === 'APPROVED' ? 'approved' : 'rejected'} successfully`);
+
+        // Refresh the entire list after update
+        try {
+            const bookings = await fetchAllBookings();
+            renderBookingsTable(bookings);
+            const stats = {
+                total: bookings.length,
+                approved: bookings.filter(b => b.status === 'APPROVED').length,
+                pending: bookings.filter(b => b.status === 'PENDING').length
+            };
+            displayBookingStats(stats);
+        } catch (err) {
+            console.error('Error refreshing bookings:', err);
+            alert('Status updated, but failed to refresh list. Reload page to see changes.');
+        }
     } catch (err) {
         console.error('setBookingStatus error:', err);
-        alert('Failed to update booking status (see console). Server: ' + (err.message || err));
+        alert('Failed to update booking status: ' + (err.message || err));
     }
 }
 
@@ -155,8 +172,19 @@ window.addEventListener('DOMContentLoaded', async () => {
 
     displayUserInfo(user);
 
-    const stats = await fetchAllBookings();
-    displayBookingStats(stats);
+    try {
+        const bookings = await fetchAllBookings();
+        renderBookingsTable(bookings);
+        const stats = {
+            total: bookings.length,
+            approved: bookings.filter(b => b.status === 'APPROVED').length,
+            pending: bookings.filter(b => b.status === 'PENDING').length
+        };
+        displayBookingStats(stats);
+    } catch (err) {
+        console.error('Failed to load bookings:', err);
+        bookingsTableBody.innerHTML = `<tr><td colspan="8" class="text-center py-12 text-red-500">${err.message}</td></tr>`;
+    }
 });
 
 

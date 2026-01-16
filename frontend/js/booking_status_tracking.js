@@ -11,6 +11,11 @@ if (!user || user.role !== "employee" || !userId) {
     window.location.href = "login_and_registration.html";
 }
 
+// ================== API BASE ==================
+const API_BASE = (window.location.origin && window.location.origin.includes(':3001'))
+  ? window.location.origin
+  : 'http://localhost:3001';
+
 // ================== DOM ELEMENTS ==================
 const bookingsTableBody = document.getElementById("bookingsTableBody");
 const bookingsCardContainer = document.getElementById("bookingsCardContainer");
@@ -22,7 +27,16 @@ const loadingOverlay = document.getElementById("loadingOverlay");
 // ================== GLOBAL STATE ==================
 let allBookings = [];
 
-const API_BASE = 'http://localhost:3001';
+// ================== LOGOUT ==================
+const logoutBtn = document.getElementById("logoutBtn");
+if (logoutBtn) {
+    logoutBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        localStorage.clear();
+        sessionStorage.clear();
+        window.location.href = "login_and_registration.html";
+    });
+}
 
 // ================== INIT ==================
 document.addEventListener("DOMContentLoaded", loadBookings);
@@ -66,28 +80,48 @@ function renderBookings() {
     if (mobileEmptyState) mobileEmptyState.classList.add("hidden");
 
     if (bookingsTableBody) {
-        bookingsTableBody.innerHTML = allBookings.map(b => `
+        bookingsTableBody.innerHTML = allBookings.map(b => {
+            const statusClass = b.status === 'APPROVED' ? 'badge-success' 
+                              : b.status === 'REJECTED' ? 'badge-error'
+                              : 'badge-warning';
+            return `
             <tr>
-                <td>${b.booking_id}</td>
+                <td><strong>#${b.booking_id}</strong></td>
                 <td>${b.room_name}</td>
                 <td>${formatDate(b.start_time)}</td>
                 <td>${formatTime(b.start_time)} - ${formatTime(b.end_time)}</td>
                 <td>${b.purpose}</td>
-                <td>${b.attendees}</td>
-                <td>${b.status}</td>
+                <td><span class="badge ${statusClass}">${b.status}</span></td>
+                <td>
+                    <button class="btn btn-sm btn-ghost" onclick="viewBookingDetails(${b.booking_id})">Details</button>
+                </td>
             </tr>
-        `).join("");
+        `}).join("");
     }
 
     if (bookingsCardContainer) {
-        bookingsCardContainer.innerHTML = allBookings.map(b => `
+        bookingsCardContainer.innerHTML = allBookings.map(b => {
+            const statusClass = b.status === 'APPROVED' ? 'text-success-600' 
+                              : b.status === 'REJECTED' ? 'text-error-600'
+                              : 'text-accent-600';
+            return `
             <div class="card">
-                <h3>${b.room_name}</h3>
-                <p>${formatDate(b.start_time)}</p>
-                <p>${formatTime(b.start_time)} - ${formatTime(b.end_time)}</p>
-                <p>Status: ${b.status}</p>
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="font-bold">${b.room_name}</h3>
+                        <p class="text-sm text-text-secondary">#${b.booking_id}</p>
+                    </div>
+                    <span class="badge ${statusClass}">${b.status}</span>
+                </div>
+                <div class="space-y-2 text-sm mb-4">
+                    <p><strong>Date:</strong> ${formatDate(b.start_time)}</p>
+                    <p><strong>Time:</strong> ${formatTime(b.start_time)} - ${formatTime(b.end_time)}</p>
+                    <p><strong>Purpose:</strong> ${b.purpose}</p>
+                    <p><strong>Attendees:</strong> ${b.attendees}</p>
+                </div>
+                <button class="btn btn-sm btn-primary w-full" onclick="viewBookingDetails(${b.booking_id})">View Details</button>
             </div>
-        `).join("");
+        `}).join("");
     }
 }
 
@@ -106,4 +140,11 @@ function showLoading() {
 
 function hideLoading() {
     if (loadingOverlay) loadingOverlay.classList.add("hidden");
+}
+// ================== VIEW DETAILS ==================
+function viewBookingDetails(bookingId) {
+    const booking = allBookings.find(b => b.booking_id === bookingId);
+    if (!booking) return;
+    
+    alert(`Booking Details\n\nRoom: ${booking.room_name}\nDate: ${formatDate(booking.start_time)}\nTime: ${formatTime(booking.start_time)} - ${formatTime(booking.end_time)}\nPurpose: ${booking.purpose}\nAttendees: ${booking.attendees}\nStatus: ${booking.status}`);
 }
