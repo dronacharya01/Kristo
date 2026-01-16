@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IOCL Admin Dashboard - Manage conference room booking requests and approvals">
+    <title>Admin Dashboard - IOCL Conference Booking</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body class="bg-background min-h-screen">
+
+    <!-- Navigation Header -->
+    <header class="bg-surface border-b border-border sticky top-0 z-navigation shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo and Brand -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-lg flex items-center justify-center overflow-hidden">
+                        <img src="../../images/logo.png" alt="IOCL Logo" class="w-full h-full object-contain">
+                    </div>
+                    <div>
+                        <h1 class="text-lg font-heading font-bold text-text-primary">IOCL Admin</h1>
+                        <p class="text-xs text-text-tertiary hidden sm:block">Conference Management</p>
+                    </div>
+                </div>
+
+                <!-- Navigation Links -->
+                <nav class="hidden md:flex items-center gap-6">
+                    <a href="admin_dashboard.html" class="text-sm font-medium text-primary border-b-2 border-primary pb-1">
+                        Dashboard
+                    </a>
+                    <a href="booking_status_tracking.html" id="allBookingsTab" class="text-sm font-medium text-text-secondary hover:text-primary transition-colors">
+                        All Bookings
+                    </a>
+                </nav>
+
+                <!-- User Menu -->
+                <div class="flex items-center gap-4">
+                    <div class="hidden sm:flex items-center gap-3">
+                        <div class="text-right">
+                            <p class="text-sm font-medium text-text-primary" id="adminName">Admin User</p>
+                            <p class="text-xs text-text-tertiary">Administrator</p>
+                        </div>
+                        <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_1baee9e5a-1767788593059.png" alt="Admin profile icon" class="w-6 h-6">
+                        </div>
+                    </div>
+                    <button id="logoutBtn" class="btn btn-ghost text-sm px-4 py-2 min-h-0" aria-label="Logout">
+                        <span class="hidden sm:inline ml-2">Logout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Page Header -->
+        <div class="mb-8 animate-fade-in">
+            <h2 class="text-3xl font-heading font-bold text-text-primary mb-2">Booking Management</h2>
+            <p class="text-text-secondary">Review and manage conference room booking requests</p>
+        </div>
+
+        <!-- Summary Metrics Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 animate-fade-in">
+            <div class="card hover:shadow-lg transition-all duration-300">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-text-secondary mb-1">Pending Requests</p>
+                        <p class="text-3xl font-heading font-bold text-warning-600" id="pendingCount">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card hover:shadow-lg transition-all duration-300">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-text-secondary mb-1">Today's Approvals</p>
+                        <p class="text-3xl font-heading font-bold text-success-600" id="approvedCount">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card hover:shadow-lg transition-all duration-300">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-text-secondary mb-1">Total Requests</p>
+                        <p class="text-3xl font-heading font-bold text-primary" id="totalCount">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card hover:shadow-lg transition-all duration-300">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-text-secondary mb-1">Utilization Rate</p>
+                        <p class="text-3xl font-heading font-bold text-accent-600" id="utilizationRate">0%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Booking Requests Table -->
+        <div class="card overflow-hidden animate-fade-in">
+            <div class="overflow-x-auto">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Department</th>
+                            <th>Room</th>
+                            <th>Date & Time</th>
+                            <th>Purpose</th>
+                            <th>Submitted</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookingsTableBody">
+                        <tr>
+                            <td colspan="8" class="text-center py-12" id="loadingRow">
+                                Loading booking requests...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-surface border-t border-border mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <p class="text-center text-sm text-text-tertiary">
+                © 2026 Indian Oil Corporation Limited. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="../js/admin_dashboard.js"></script>
+</body>
+</html>

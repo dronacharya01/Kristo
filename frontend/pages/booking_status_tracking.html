@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Track your IOCL conference room booking requests and view real-time status updates">
+    <title>Booking Status Tracking - IOCL Conference Booking</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+
+<body class="bg-background min-h-screen">
+
+<!-- ================= HEADER ================= -->
+<header class="bg-surface border-b border-border sticky top-0 z-navigation shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+
+            <!-- Logo -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg overflow-hidden">
+                    <img src="../../images/logo.png" alt="IOCL Logo" class="w-full h-full object-contain">
+                </div>
+                <div>
+                    <h1 class="text-lg font-heading font-bold text-text-primary">IOCL Conference</h1>
+                    <p class="text-xs text-text-secondary hidden sm:block">Booking Management</p>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="hidden md:flex items-center gap-1">
+                <a href="employee_dashboard.html" class="px-4 py-2 text-sm text-text-secondary hover:text-text-primary">
+                    Dashboard
+                </a>
+                <a href="booking_request_form.html" class="px-4 py-2 text-sm text-text-secondary hover:text-text-primary">
+                    New Booking
+                </a>
+                <a href="booking_status_tracking.html" class="px-4 py-2 text-sm text-primary bg-primary-50">
+                    My Bookings
+                </a>
+            </nav>
+
+            <!-- User Info -->
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-full bg-primary-100 flex items-center justify-center">
+                        <span class="text-sm font-medium text-primary" id="userInitials"></span>
+                    </div>
+                    <span class="text-sm font-medium text-text-primary" id="userName"></span>
+                </div>
+
+                <button id="logoutBtn" class="btn-ghost px-3 py-2 text-sm" aria-label="Logout">
+                    Logout
+                </button>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<!-- ================= MAIN ================= -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- Page Header -->
+    <div class="mb-8">
+        <h2 class="text-3xl font-heading font-bold text-text-primary">My Booking History</h2>
+        <p class="text-text-secondary">Track and manage your conference room booking requests</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="card mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium mb-2">Search Bookings</label>
+                <input type="text" id="searchBooking" class="input" placeholder="Search bookings">
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-2">Status</label>
+                <select id="statusFilter" class="select">
+                    <option value="all">All</option>
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="rejected">Rejected</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-medium mb-2">Date</label>
+                <select id="dateFilter" class="select">
+                    <option value="all">All Time</option>
+                    <option value="today">Today</option>
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="flex justify-between mt-4 pt-4 border-t border-border">
+            <p class="text-sm">
+                Showing <span id="resultCount">0</span> bookings
+            </p>
+            <button id="resetFilters" class="btn-ghost text-sm">Reset Filters</button>
+        </div>
+    </div>
+
+    <!-- Desktop Table -->
+    <div class="hidden lg:block card overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Reference</th>
+                    <th>Room</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Purpose</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="bookingsTableBody">
+                    <!-- JS will inject rows here -->
+                </tbody>
+            </table>
+        </div>
+
+        <div id="emptyState" class="hidden py-12 text-center">
+            <p class="text-text-secondary">No bookings found</p>
+        </div>
+    </div>
+
+    <!-- Mobile Cards -->
+    <div class="lg:hidden space-y-4" id="bookingsCardContainer"></div>
+
+    <div id="mobileEmptyState" class="lg:hidden hidden card py-12 text-center">
+        <p class="text-text-secondary">No bookings found</p>
+    </div>
+
+</main>
+
+<!-- ================= MODAL ================= -->
+<div id="bookingModal" class="modal-overlay hidden">
+    <div class="modal-content max-w-2xl">
+        <div class="p-6 border-b">
+            <h3 class="text-xl font-semibold">Booking Details</h3>
+            <button id="closeModal">✕</button>
+        </div>
+        <div class="p-6" id="modalContent"></div>
+        <div class="p-6 border-t text-right">
+            <button id="modalCloseBtn" class="btn btn-ghost">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Loading -->
+<div id="loadingOverlay" class="fixed inset-0 hidden items-center justify-center bg-black bg-opacity-30">
+    <p>Loading...</p>
+</div>
+
+<!-- Footer -->
+<footer class="bg-surface border-t border-border mt-16 text-center py-6 text-xs">
+    © 2026 Indian Oil Corporation Limited. All Rights Reserved.
+</footer>
+
+<script src="../js/booking_status_tracking.js"></script>
+</body>
+</html>

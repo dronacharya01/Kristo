@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IOCL Employee Dashboard - Book conference rooms and manage your reservations">
+    <title>Employee Dashboard - IOCL Conference Booking</title>
+    <link rel="stylesheet" href="../css/main.css">
+  
+  <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fioclconfe8174back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.12"></script>
+  <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2"></script>
+  </head>
+<body class="bg-background min-h-screen">
+    
+    <!-- Navigation Header -->
+    <header class="bg-surface border-b border-border sticky top-0 z-navigation shadow-sm">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo and Brand -->
+                <div class="w-10 h-10 rounded-lg flex items-center justify-center overflow-hidden">
+                        <img
+                            src="../../images/logo.png"
+                            alt="IOCL Logo"
+                            class="w-full h-full object-contain"
+                        >
+                        </div>
+                    <div>
+                        <h1 class="text-lg font-heading font-bold text-text-primary">IOCL Conference</h1>
+                        <p class="text-xs text-text-tertiary hidden sm:block">Room Booking System</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-6">
+                    <a href="employee_dashboard.html" class="text-sm font-medium text-primary border-b-2 border-primary pb-1">
+                        Dashboard
+                    </a>
+                    <a href="booking_status_tracking.html" class="text-sm font-medium text-text-secondary hover:text-primary transition-colors">
+                        My Bookings
+                    </a>
+                    <a href="booking_request_form.html" class="text-sm font-medium text-text-secondary hover:text-primary transition-colors">
+                        New Booking
+                    </a>
+                </div>
+
+                <!-- User Menu -->
+                <div class="flex items-center gap-4">
+                    <div class="hidden sm:flex items-center gap-3">
+                        <div class="text-right">
+                            <p class="text-sm font-medium text-text-primary" id="headerUserName">Loading...</p>
+                            <p class="text-xs text-text-tertiary">Employee</p>
+                        </div>
+                        <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
+                            <img 
+                                src="https://img.rocket.new/generatedImages/rocket_gen_img_1fd978db7-1766843489219.png" 
+                                alt="User profile icon"
+                                class="w-6 h-6"
+                                onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                        </div>
+                    </div>
+                    <button 
+                        id="logoutBtn"
+                        class="btn btn-ghost px-4 py-2 text-sm"
+                        aria-label="Logout">
+                        <img 
+                            src="https://img.rocket.new/generatedImages/rocket_gen_img_1899c553e-1767788593214.png" 
+                            alt="Logout icon"
+                            class="w-5 h-5"
+                            onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                        <span class="hidden sm:inline ml-2">Logout</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation -->
+            <div class="md:hidden border-t border-border py-3 flex gap-4 overflow-x-auto">
+                <a href="employee_dashboard.html" class="text-sm font-medium text-primary whitespace-nowrap border-b-2 border-primary pb-1">
+                    Dashboard
+                </a>
+                <a href="booking_status_tracking.html" class="text-sm font-medium text-text-secondary hover:text-primary transition-colors whitespace-nowrap">
+                    My Bookings
+                </a>
+                <a href="booking_request_form.html" class="text-sm font-medium text-text-secondary hover:text-primary transition-colors whitespace-nowrap">
+                    New Booking
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Welcome Section -->
+        <section class="mb-8 animate-fade-in">
+            <div class="bg-gradient-to-r from-primary to-secondary rounded-2xl p-8 text-white shadow-lg relative overflow-hidden">
+                <!-- Background Pattern -->
+                <div class="absolute inset-0 opacity-10">
+                    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <pattern id="welcomePattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                                <circle cx="20" cy="20" r="2" fill="currentColor"/>
+                            </pattern>
+                        </defs>
+                        <rect width="100%" height="100%" fill="url(#welcomePattern)"/>
+                    </svg>
+                </div>
+                
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-heading font-bold mb-2">Welcome back, <span id="welcomeUserName">Employee</span>!</h2>
+                    <p class="text-blue-100 text-lg">Manage your conference room bookings efficiently</p>
+                    <div class="mt-4 flex items-center gap-2 text-sm text-blue-100">
+                        <img 
+                            src="https://img.rocket.new/generatedImages/rocket_gen_img_153404168-1765124895393.png" 
+                            alt="Calendar icon"
+                            class="w-5 h-5"
+                            onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                        <span id="currentDate">Tuesday, January 7, 2026</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Summary Cards -->
+        <section class="mb-12 animate-slide-down">
+            <h3 class="text-2xl font-heading font-semibold text-text-primary mb-6">Booking Summary</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Total Bookings Card -->
+                <div class="card hover:shadow-lg transition-all duration-300 animate-scale-in">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center">
+                            <img 
+                                src="https://img.rocket.new/generatedImages/rocket_gen_img_135e7cb12-1767788593793.png" 
+                                alt="Total bookings icon"
+                                class="w-7 h-7"
+                                onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                        </div>
+                        <span class="badge badge-primary bg-primary-50 text-primary-700">All Time</span>
+                    </div>
+                    <h4 class="text-3xl font-heading font-bold text-text-primary mb-2" id="totalBookings">0</h4>
+                    <p class="text-text-secondary text-sm">Total Bookings</p>
+                    <div class="mt-4 pt-4 border-t border-border">
+                        <a href="booking_status_tracking.html" class="text-sm text-primary hover:text-primary-700 font-medium inline-flex items-center gap-1">
+                            View All
+                            <img 
+                                src="https://img.rocket.new/generatedImages/rocket_gen_img_1291fe4cd-1767542533390.png" 
+                                alt="Arrow right icon"
+                                class="w-4 h-4"
+                                onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Approved Bookings Card -->
+                <div class="card hover:shadow-lg transition-all duration-300 animate-scale-in stagger-1">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-success-100 rounded-lg flex items-center justify-center">
+                            <img 
+                                src="https://img.rocket.new/generatedImages/rocket_gen_img_11d63a45e-1766987101997.png" 
+                                alt="Approved bookings icon"
+                                class="w-7 h-7"
+                                onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                        </div>
+                        <span class="badge badge-success">Active</span>
+                    </div>
+                    <h4 class="text-3xl font-heading font-bold text-success-600 mb-2" id="approvedBookings">0</h4>
+                    <p class="text-text-secondary text-sm">Approved Bookings</p>
+                    <div class="mt-4 pt-4 border-t border-border">
+                        <p class="text-xs text-text-tertiary">Ready to use</p>
+                    </div>
+                </div>
+
+                <!-- Pending Bookings Card -->
+                <div class="card hover:shadow-lg transition-all duration-300 animate-scale-in stagger-2">
+                    <div class="flex items-start justify-between mb-4">
+                        <div class="w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center">
+                            <img 
+                                src="https://img.rocket.new/generatedImages/rocket_gen_img_1040fede1-1766919410269.png" 
+                                alt="Pending bookings icon"
+                                class="w-7 h-7"
+                                onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                        </div>
+                        <span class="badge badge-pending">Pending</span>
+                    </div>
+                    <h4 class="text-3xl font-heading font-bold text-accent-600 mb-2" id="pendingBookings">0</h4>
+                    <p class="text-text-secondary text-sm">Pending Approval</p>
+                    <div class="mt-4 pt-4 border-t border-border">
+                        <p class="text-xs text-text-tertiary">Awaiting admin review</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Available Conference Rooms -->
+        <section class="animate-slide-up">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-2xl font-heading font-semibold text-text-primary">Available Conference Rooms</h3>
+                <a href="booking_request_form.html" class="btn btn-primary text-sm px-4 py-2">
+                    <img 
+                        src="https://img.rocket.new/generatedImages/rocket_gen_img_1025baf95-1767056477370.png" 
+                        alt="Add icon"
+                        class="w-5 h-5 mr-2"
+                        onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                    New Booking
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="roomsContainer">
+                
+                <!-- Room Card 1: Training Hall -->
+                <article class="card hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-48 mb-4 rounded-lg overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1582939224887-986825635643" 
+                            alt="Modern training hall with rows of chairs and presentation screen"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                            onerror="this.src='https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                        <div class="absolute top-3 right-3">
+                            <span class="badge bg-success text-white shadow-md">Available</span>
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-heading font-semibold text-text-primary mb-2">Training Hall</h4>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-sm text-text-secondary">
+                            <img 
+                                src="https://img.rocket.new/generatedImages/rocket_gen_img_108670d39-1767788593177.png" 
+                                alt="Location icon"
+                                class="w-4 h-4"
+                                onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                            <span>Ground Floor, Block A</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-text-secondary">
+                            <img 
+                                src="https://img.rocket.new/generatedImages/rocket_gen_img_1d410ae6d-1767022117242.png" 
+                                alt="Capacity icon"
+                                class="w-4 h-4"
+                                onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                            <span>Capacity: 500 people</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded">Projector</span>
+                        <span class="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded">Whiteboard</span>
+                        <span class="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded">AC</span>
+                        <span class="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded">WiFi</span>
+                    </div>
+                    <a href="booking_request_form.html?roomId=1" class="btn btn-primary w-full">Book Now</a>
+                </article>
+
+                <!-- Room Card 2: Gyan Kaksh -->
+                <article class="card hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-48 mb-4 rounded-lg overflow-hidden">
+                        <img 
+                            src="https://img.rocket.new/generatedImages/rocket_gen_img_11367d414-1767788614269.png" 
+                            alt="Gyan Kaksh conference room with modern seating arrangement"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                            onerror="this.src='https://images.unsplash.com/photo-1497366811353-6870744d04b2?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                        <div class="absolute top-3 right-3">
+                            <span class="badge bg-success text-white shadow-md">Available</span>
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-heading font-semibold text-text-primary mb-2">Gyan Kaksh</h4>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-sm text-text-secondary">
+                            <img 
+                                src="https://img.rocket.new/generatedImages/rocket_gen_img_108670d39-1767788593177.png" 
+                                alt="Location icon"
+                                class="w-4 h-4"
+                                onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                            <span>First Floor, Block B</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-text-secondary">
+                            <img 
+                                src="https://img.rocket.new/generatedImages/rocket_gen_img_1d410ae6d-1767022117242.png" 
+                                alt="Capacity icon"
+                                class="w-4 h-4"
+                                onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                            <span>Capacity: 1000 people</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded">Smart TV</span>
+                        <span class="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded">Video Conf</span>
+                        <span class="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded">AC</span>
+                    </div>
+                    <a href="booking_request_form.html?roomId=2" class="btn btn-primary w-full">Book Now</a>
+                </article>
+
+                <!-- Room Card 3: IS Conference Room -->
+                <article class="card hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-48 mb-4 rounded-lg overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1733397235261-7d5dbf345745" 
+                            alt="IS Conference Room with modern technology setup"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                            onerror="this.src='https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=800'; this.onerror=null;">
+                        <div class="absolute top-3 right-3">
+                            <span class="badge bg-success text-white shadow-md">Available</span>
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-heading font-semibold text-text-primary mb-2">IS Conference Room</h4>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-sm text-text-secondary">
+                            <img 
+                                src="https://img.rocket.new/generatedImages/rocket_gen_img_108670d39-1767788593177.png" 
+                                alt="Location icon"
+                                class="w-4 h-4"
+                                onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                            <span>Second Floor, IT Wing</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-text-secondary">
+                            <img 
+                                src="https://img.rocket.new/generatedImages/rocket_gen_img_1d410ae6d-1767022117242.png" 
+                                alt="Capacity icon"
+                                class="w-4 h-4"
+                                onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                            <span>Capacity: 2000 people</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded">Dual Display</span>
+                        <span class="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded">Teleconf</span>
+                        <span class="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded">WiFi</span>
+                    </div>
+                    <a href="booking_request_form.html?roomId=3" class="btn btn-primary w-full">Book Now</a>
+                </article>
+
+                <!-- Room Card 4: HR Conference Room -->
+                <article class="card hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-48 mb-4 rounded-lg overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1706074740295-d7a79c079562" 
+                            alt="HR Conference Room with comfortable seating"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                            onerror="this.src='https://images.unsplash.com/photo-1497366412874-3415097a27e7?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                        <div class="absolute top-3 right-3">
+                            <span class="badge bg-success text-white shadow-md">Available</span>
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-heading font-semibold text-text-primary mb-2">HR Conference Room</h4>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-sm text-text-secondary">
+                            <img 
+                                src="https://img.rocket.new/generatedImages/rocket_gen_img_108670d39-1767788593177.png" 
+                                alt="Location icon"
+                                class="w-4 h-4"
+                                onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                            <span>First Floor, HR Wing</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-text-secondary">
+                            <img 
+                                src="https://img.rocket.new/generatedImages/rocket_gen_img_1d410ae6d-1767022117242.png" 
+                                alt="Capacity icon"
+                                class="w-4 h-4"
+                                onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                            <span>Capacity: 1500 people</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded">Projector</span>
+                        <span class="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded">Whiteboard</span>
+                        <span class="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded">AC</span>
+                    </div>
+                <a href="booking_request_form.html?roomId=4" class="btn btn-primary w-full">Book Now</a>
+                </article>
+
+                <!-- Room Card 5: Community Hall -->
+                <article class="card hover:shadow-xl transition-all duration-300 group">
+                    <div class="relative h-48 mb-4 rounded-lg overflow-hidden">
+                        <img 
+                            src="https://img.rocket.new/generatedImages/rocket_gen_img_144040fab-1766045594056.png" 
+                            alt="Spacious community hall for large gatherings"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                            loading="lazy"
+                            onerror="this.src='https://images.unsplash.com/photo-1505373877841-8d25f7d46678?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                        <div class="absolute top-3 right-3">
+                            <span class="badge bg-success text-white shadow-md">Available</span>
+                        </div>
+                    </div>
+                    <h4 class="text-xl font-heading font-semibold text-text-primary mb-2">Community Hall</h4>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex items-center gap-2 text-sm text-text-secondary">
+                            <img 
+                                src="https://img.rocket.new/generatedImages/rocket_gen_img_108670d39-1767788593177.png" 
+                                alt="Location icon"
+                                class="w-4 h-4"
+                                onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                            <span>Ground Floor, Main Building</span>
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-text-secondary">
+                            <img 
+                                src="https://img.rocket.new/generatedImages/rocket_gen_img_1d410ae6d-1767022117242.png" 
+                                alt="Capacity icon"
+                                class="w-4 h-4"
+                                onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                            <span>Capacity: 100 people</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded">Stage</span>
+                        <span class="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded">Sound System</span>
+                        <span class="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded">Projector</span>
+                        <span class="text-xs px-2 py-1 bg-primary-50 text-primary-700 rounded">AC</span>
+                    </div>
+            <a href="booking_request_form.html?roomId=5" class="btn btn-primary w-full">Book Now</a>
+
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-border mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Company Info -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="flex items-center justify-center w-10 h-10 bg-primary rounded-lg">
+                            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 9L12 2L21 9V20C21 20.5304 20.7893 21.0391 20.4142 21.4142C20.0391 21.7893 19.5304 22 19 22H5C4.46957 22 3.96086 21.7893 3.58579 21.4142C3.21071 21.0391 3 20.5304 3 20V9Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M9 22V12H15V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-heading font-bold text-text-primary">IOCL Conference</h3>
+                    </div>
+                    <p class="text-sm text-text-secondary">Streamline your conference room bookings with our efficient management system.</p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-sm font-heading font-semibold text-text-primary mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="employee_dashboard.html" class="text-sm text-text-secondary hover:text-primary transition-colors">Dashboard</a></li>
+                        <li><a href="booking_request_form.html" class="text-sm text-text-secondary hover:text-primary transition-colors">New Booking</a></li>
+                        <li><a href="booking_status_tracking.html" class="text-sm text-text-secondary hover:text-primary transition-colors">My Bookings</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div>
+                    <h4 class="text-sm font-heading font-semibold text-text-primary mb-4">Contact Support</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center gap-2 text-sm text-text-secondary">
+                            <img 
+                                src="https://img.rocket.new/generatedImages/rocket_gen_img_1154c588e-1767115667753.png" 
+                                alt="Email icon"
+                                class="w-4 h-4"
+                                onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                            <span>support@iocl.com</span>
+                        </li>
+                        <li class="flex items-center gap-2 text-sm text-text-secondary">
+                            <img 
+                                src="https://img.rocket.new/generatedImages/rocket_gen_img_19794a246-1767085016252.png" 
+                                alt="Phone icon"
+                                class="w-4 h-4"
+                                onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop'; this.onerror=null;">
+                            <span>+91 11 2345 6789</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-border mt-8 pt-6 text-center">
+                <p class="text-xs text-text-tertiary">© 2026 Indian Oil Corporation Limited. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/employee_dashboard.js"></script>
+<script id="dhws-dataInjector" src="../public/dhws-data-injector.js"></script>
+</body>
+</html>

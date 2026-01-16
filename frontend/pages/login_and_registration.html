@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IOCL Conference Room Booking System - Employee and Admin Login">
+    <title>Login & Registration - IOCL Conference Booking</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body class="bg-background min-h-screen flex items-center justify-center p-4">
+
+    <!-- Background Pattern -->
+    <div class="fixed inset-0 z-0 opacity-5">
+        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="1"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)" class="text-primary"/>
+        </svg>
+    </div>
+
+    <!-- Main Container -->
+    <div class="relative z-10 w-full max-w-md animate-fade-in">
+
+        <!-- Logo Section -->
+        <div class="flex flex-col items-center text-center">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center overflow-hidden mb-2">
+                <img src="../../images/logo.png" alt="IOCL Logo" class="w-full h-full object-contain">
+            </div>
+            <h1 class="text-3xl font-heading font-bold text-text-primary mb-2">IOCL Conference Booking</h1>
+            <p class="text-text-secondary text-sm">Streamline your meeting room reservations</p>
+        </div>
+
+        <!-- Card Container -->
+        <div class="card animate-scale-in">
+
+            <!-- Toggle Buttons -->
+            <div class="flex gap-2 mb-8 bg-surface-hover p-1 rounded-lg" role="tablist">
+                <button id="loginTab" class="flex-1 py-3 px-4 rounded-md font-medium text-sm transition-all duration-250 bg-primary text-white shadow-sm"
+                        role="tab" aria-selected="true" aria-controls="loginForm">Login</button>
+                <button id="registerTab" class="flex-1 py-3 px-4 rounded-md font-medium text-sm transition-all duration-250 text-text-secondary hover:text-text-primary"
+                        role="tab" aria-selected="false" aria-controls="registerForm">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="space-y-6" role="tabpanel" aria-labelledby="loginTab" novalidate>
+                <div>
+                    <label for="loginEmail" class="block text-sm font-medium text-text-primary mb-2">Email Address</label>
+                    <div class="relative">
+                        <input type="email" id="loginEmail" name="email" class="input pl-11" placeholder="employee@iocl.com" required aria-describedby="loginEmailError">
+                        <p id="loginEmailError" class="text-error text-xs mt-1 hidden" role="alert"></p>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="loginPassword" class="block text-sm font-medium text-text-primary mb-2">Password</label>
+                    <div class="relative">
+                        <input type="password" id="loginPassword" name="password" class="input pl-11 pr-11" placeholder="Enter your password" required aria-describedby="loginPasswordError">
+                        <button type="button" id="toggleLoginPassword" class="absolute right-4 top-1/2 -translate-y-1/2">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_148e1a884-1765409696333.png" alt="Show password" class="w-5 h-5" id="loginPasswordIcon">
+                        </button>
+                        <p id="loginPasswordError" class="text-error text-xs mt-1 hidden" role="alert"></p>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="loginRole" class="block text-sm font-medium text-text-primary mb-2">Login As</label>
+                    <div class="relative">
+                        <select id="loginRole" name="role" class="select pl-11" required aria-describedby="loginRoleError">
+                            <option value="">Select your role</option>
+                            <option value="employee">Employee</option>
+                            <option value="admin">Administrator</option>
+                        </select>
+                        <p id="loginRoleError" class="text-error text-xs mt-1 hidden" role="alert"></p>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-full" id="loginSubmitBtn">
+                    <span id="loginBtnText">Login</span>
+                    <span id="loginBtnLoader" class="hidden">Loading...</span>
+                </button>
+            </form>
+
+            <!-- Registration Form -->
+            <form id="registerForm" class="space-y-6 hidden" role="tabpanel" aria-labelledby="registerTab" novalidate>
+                <div>
+                    <label for="registerName" class="block text-sm font-medium text-text-primary mb-2">Full Name</label>
+                    <input type="text" id="registerName" name="name" class="input pl-11" placeholder="Kristo Swargiary" required aria-describedby="registerNameError">
+                    <p id="registerNameError" class="text-error text-xs mt-1 hidden" role="alert"></p>
+                </div>
+
+                <div>
+                    <label for="registerEmail" class="block text-sm font-medium text-text-primary mb-2">Email Address</label>
+                    <input type="email" id="registerEmail" name="email" class="input pl-11" placeholder="employee@iocl.com" required aria-describedby="registerEmailError">
+                    <p id="registerEmailError" class="text-error text-xs mt-1 hidden" role="alert"></p>
+                </div>
+
+                <div>
+                    <label for="registerDepartment" class="block text-sm font-medium text-text-primary mb-2">Department</label>
+                    <select id="registerDepartment" name="department" class="select pl-11" required aria-describedby="registerDepartmentError">
+                        <option value="">Select your department</option>
+                        <option value="IS1001">Information System</option>
+                        <option value="HR1001">Human Resources</option>
+                        <option value="FN1001">Finance</option>
+                        <option value="OP1001">Operations</option>
+                        <option value="MK1001">Marketing</option>
+                        <option value="TR1001">Training & Development</option>
+
+                    </select>
+                    <p id="registerDepartmentError" class="text-error text-xs mt-1 hidden" role="alert"></p>
+                </div>
+
+                <div>
+                    <label for="registerPassword" class="block text-sm font-medium text-text-primary mb-2">Password</label>
+                    <div class="relative">
+                        <input type="password" id="registerPassword" name="password" class="input pl-11 pr-11" placeholder="Minimum 8 characters" required aria-describedby="registerPasswordError">
+                        <button type="button" id="toggleRegisterPassword" class="absolute right-4 top-1/2 -translate-y-1/2">
+                            <img src="https://img.rocket.new/generatedImages/rocket_gen_img_148e1a884-1765409696333.png" alt="Show password" class="w-5 h-5" id="registerPasswordIcon">
+                        </button>
+                        <p id="registerPasswordError" class="text-error text-xs mt-1 hidden" role="alert"></p>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="registerRole" class="block text-sm font-medium text-text-primary mb-2">Register As</label>
+                    <select id="registerRole" name="role" class="select pl-11" required aria-describedby="registerRoleError">
+                        <option value="">Select your role</option>
+                        <option value="employee">Employee</option>
+                        <option value="admin">Administrator</option>
+                    </select>
+                    <p id="registerRoleError" class="text-error text-xs mt-1 hidden" role="alert"></p>
+                </div>
+
+                <div class="flex items-start gap-3">
+                    <input type="checkbox" id="agreementCheckbox" name="agreement" class="mt-1 w-5 h-5" required aria-describedby="agreementError">
+                    <label for="agreementCheckbox" class="text-sm">I agree to follow all facility guidelines</label>
+                </div>
+                <p id="agreementError" class="text-error text-xs mt-1 hidden" role="alert"></p>
+
+                <button type="submit" class="btn btn-primary w-full" id="registerSubmitBtn">
+                    <span id="registerBtnText">Create Account</span>
+                    <span id="registerBtnLoader" class="hidden">Loading...</span>
+                </button>
+            </form>
+
+        </div>
+
+        <div class="text-center mt-6">
+            <p class="text-xs text-text-tertiary">© 2026 Indian Oil Corporation Limited. All Rights Reserved.</p>
+        </div>
+
+    </div>
+
+    <script src="../js/login_and_registration.js"></script>
+</body>
+</html>

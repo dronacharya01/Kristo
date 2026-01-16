@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IOCL Conference Room Booking Request Form - Submit your meeting room reservation">
+    <title>Booking Request Form - IOCL Conference Booking</title>
+    <link rel="stylesheet" href="../css/main.css">
+</head>
+<body class="bg-background min-h-screen">
+    
+    <!-- Navigation Header -->
+    <header class="bg-surface border-b border-border sticky top-0 z-navigation shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <img src="../../images/logo.png" alt="IOCL Logo" class="w-10 h-10 object-contain">
+                    <div>
+                        <h1 class="text-lg font-bold text-text-primary">IOCL Conference</h1>
+                        <p class="text-xs text-text-secondary hidden sm:block">Booking System</p>
+                    </div>
+                </div>
+                <nav class="hidden md:flex items-center gap-6">
+                    <a href="employee_dashboard.html" class="text-sm font-medium text-text-secondary hover:text-primary transition-colors">Dashboard</a>
+                    <a href="booking_request_form.html" class="text-sm font-medium text-primary border-b-2 border-primary pb-1">New Booking</a>
+                    <a href="booking_status_tracking.html" class="text-sm font-medium text-text-secondary hover:text-primary transition-colors">My Bookings</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <button id="logoutBtn" class="btn-ghost px-4 py-2 text-sm font-medium text-error hover:bg-error-50 rounded-md transition-colors">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <h2 class="text-3xl font-bold text-text-primary mb-4">New Booking Request</h2>
+        
+        <!-- Booking Request Form -->
+        <div class="card animate-scale-in">
+            <form id="bookingRequestForm" class="space-y-6">
+                
+                <!-- Room Selection -->
+                <div>
+                    <label for="roomSelect" class="block text-sm font-medium text-text-primary mb-2">Conference Room <span class="text-error">*</span></label>
+                    <select id="roomSelect" name="room" class="select pl-3" required>
+                        <option value="">Loading rooms...</option>
+                    </select>
+                </div>
+
+                <!-- Date Selection -->
+                <div>
+                    <label for="bookingDate" class="block text-sm font-medium text-text-primary mb-2">Booking Date <span class="text-error">*</span></label>
+                    <input type="date" id="bookingDate" name="date" class="input pl-3" required>
+                </div>
+
+                <!-- Time Selection -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="startTime" class="block text-sm font-medium text-text-primary mb-2">Start Time <span class="text-error">*</span></label>
+                        <select id="startTime" class="select pl-3" required>
+                            <option value="">Select start time</option>
+                            <option value="08:00">08:00 AM</option>
+                            <option value="08:30">08:30 AM</option>
+                            <option value="09:00">09:00 AM</option>
+                            <option value="09:30">09:30 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="10:30">10:30 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="11:30">11:30 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="12:30">12:30 PM</option>
+                            <option value="13:00">01:00 PM</option>
+                            <option value="13:30">01:30 PM</option>
+                            <option value="14:00">02:00 PM</option>
+                            <option value="14:30">02:30 PM</option>
+                            <option value="15:00">03:00 PM</option>
+                            <option value="15:30">03:30 PM</option>
+                            <option value="16:00">04:00 PM</option>
+                            <option value="16:30">04:30 PM</option>
+                            <option value="17:00">05:00 PM</option>
+                            <option value="17:30">05:30 PM</option>
+                            <option value="18:00">06:00 PM</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="endTime" class="block text-sm font-medium text-text-primary mb-2">End Time <span class="text-error">*</span></label>
+                        <select id="endTime" class="select pl-3" required>
+                            <option value="">Select end time</option>
+                            <option value="08:30">08:30 AM</option>
+                            <option value="09:00">09:00 AM</option>
+                            <option value="09:30">09:30 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="10:30">10:30 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="11:30">11:30 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="12:30">12:30 PM</option>
+                            <option value="13:00">01:00 PM</option>
+                            <option value="13:30">01:30 PM</option>
+                            <option value="14:00">02:00 PM</option>
+                            <option value="14:30">02:30 PM</option>
+                            <option value="15:00">03:00 PM</option>
+                            <option value="15:30">03:30 PM</option>
+                            <option value="16:00">04:00 PM</option>
+                            <option value="16:30">04:30 PM</option>
+                            <option value="17:00">05:00 PM</option>
+                            <option value="17:30">05:30 PM</option>
+                            <option value="18:00">06:00 PM</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Purpose -->
+                <div>
+                    <label for="bookingPurpose" class="block text-sm font-medium text-text-primary mb-2">Meeting Purpose <span class="text-error">*</span></label>
+                    <textarea id="bookingPurpose" name="purpose" rows="4" class="input resize-none" placeholder="Describe the purpose" maxlength="500" required></textarea>
+                </div>
+
+                <!-- Attendees -->
+                <div>
+                    <label for="attendeeCount" class="block text-sm font-medium text-text-primary mb-2">Expected Attendees <span class="text-error">*</span></label>
+                    <input type="number" id="attendeeCount" name="attendees" class="input pl-3" min="1" required>
+                </div>
+
+                <!-- Agreement -->
+                <div class="bg-primary-50 border border-primary-200 rounded-lg p-4">
+                    <input type="checkbox" id="cleaningAgreement" required>
+                    <label for="cleaningAgreement" class="ml-2 text-sm">I agree to clean the hall after use</label>
+                </div>
+
+                <!-- Submit -->
+                <div class="flex gap-4">
+                    <button type="submit" class="btn btn-primary">Submit Booking Request</button>
+                    <button type="button" id="cancelBtn" class="btn btn-outline">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer class="bg-surface border-t border-border mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center">
+            <p class="text-xs text-text-tertiary">© 2026 Indian Oil Corporation Limited. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/booking_request_form.js"></script>
+</body>
+</html>
